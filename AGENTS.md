@@ -12,7 +12,8 @@ Read these files before planning implementation work:
 2. `SPEC.md` — functional requirements and acceptance criteria.
 3. `DESIGN.md` — approved architecture and UX decisions.
 4. `BACKLOG.md` — initiative, epics, user stories and tasks.
-5. `IMPLEMENTATION_PLAN.md` — executable steps and verification gates.
+5. `IMPLEMENTATION_PLAN.md` — reference milestones and maintenance gates for the existing prototype.
+6. `REBUILD_PLAN.md` — dependency-ordered implementation steps for a new repository, not a request to rebuild this checkout.
 
 If documents conflict, stop and ask the project owner which requirement wins. Do not silently expand the MVP.
 

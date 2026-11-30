@@ -188,6 +188,7 @@ Ako používateľ chcem pokračovať v práci pri nestabilnom internete, aby som
 
 - každá lokálna operácia má stabilnú identitu;
 - automatická aj manuálna synchronizácia zachová nerozoslané dáta pri chybe;
+- automatický pokus spracuje čakajúcu prácu pri štarte alebo návrate siete; ručný pokus je dostupný v centre synchronizácie (FR-12, AC-18 a AC-20 až AC-22);
 - centrum synchronizácie ukáže posledný úspech a bezpečný opis chyby;
 - opakovanie operácie nevytvorí duplikát.
 

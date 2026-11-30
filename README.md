@@ -11,7 +11,8 @@ Projekt rieši praktický problém stavebných tímov: denné záznamy, fotograf
 - [DESIGN.md](./DESIGN.md) — UX, architektúra, bezpečnosť a testovacia stratégia;
 - [BACKLOG.md](./BACKLOG.md) — initiative, epics, user stories a tasks;
 - [ACCEPTANCE.md](./ACCEPTANCE.md) — Given/When/Then, testy a manuálny demo protokol;
-- [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — schválené kroky pre implementer → verifier workflow.
+- [REBUILD_PLAN.md](./REBUILD_PLAN.md) — 21 malých behov od prázdneho repozitára, s poradím závislostí a kontrolami;
+- [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — historické míľniky prototypu a postup pri úpravách existujúceho kódu.
 
 ## Hlavné funkcie
 
@@ -23,7 +24,7 @@ Projekt rieši praktický problém stavebných tímov: denné záznamy, fotograf
 - požiadavky na materiál;
 - offline rad operácií a synchronizácia;
 - PDF reporty;
-- slovenské, ukrajinské a ruské rozhranie.
+- slovenské mobilné rozhranie; ukrajinská a ruská lokalizácia mobilu je plánované rozšírenie (FR-13).
 
 ## Technológie
 

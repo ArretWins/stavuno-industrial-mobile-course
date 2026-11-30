@@ -1,4 +1,4 @@
-# Stavuno — schválený implementačný plán
+# Stavuno — práca na existujúcom prototype
 
 **Status:** Approved baseline
 
@@ -6,7 +6,7 @@
 
 **Vstupy:** `project.md`, `SPEC.md`, `DESIGN.md`, `BACKLOG.md`
 
-**Použitie:** vykonateľný plán pre človeka alebo LLM agenta. Neudeľuje povolenie na produkčný deploy, zmenu živej databázy ani prácu s produkčnými tajomstvami.
+**Použitie:** historické míľniky, overenie a údržba referenčného prototypu. Pre čistý štart použiť [REBUILD_PLAN.md](REBUILD_PLAN.md), ktorý nepredpokladá tento kód. Dokument neudeľuje povolenie na produkčný deploy, zmenu živej databázy ani prácu s produkčnými tajomstvami.
 
 Kroky 1–8 nižšie sú míľniky už preneseného prototypu, nie pokyn prerobiť celý systém v jednom behu ani tvrdenie, že vznikol od nuly. Pri ďalšej zmene sa schvaľuje iba jeden samostatný beh s konkrétnym AC.
 
@@ -19,7 +19,7 @@ Vstupný bod je existujúci kurzový baseline `dcca442`. Každý riadok je samos
 | S1 | Baseline a SPEC | `ACCEPTANCE.md`, SPEC, DESIGN: zosúladiť názvy a pokryť FR-01 až FR-13. | Každá FR má AC a dôkaz; `git diff --check`. |
 | S2 | AC-14, AC-15 | Pridať lokálnu DB regresiu a migráciu iba pre jednorazovosť pozvánky. | Prvé použitie prejde, druhé a expirované nie; `npm test -- tests/course-rls.test.ts`. |
 | S3 | Hotový lokálny DB fixture z S2 | V rovnakom teste doplniť AC-04, AC-13, AC-16, AC-17 pre prístupy a schválenie. | Vlastník vidí dve požiadavky, každý pracovník jednu, cudzí účet nevidí projekt; `npm run test:db`. |
-| S4 | S1–S3 | Spustiť kontroly z README, potvrdiť dôkazy a zaznamenať neoverené scenáre. | `npm run validate`, build portálu a Android export; M01–M06 evidovať samostatne. |
+| S4 | S1–S3 | Spustiť kontroly z README, potvrdiť dôkazy a zaznamenať neoverené scenáre. | `npm run validate`, build portálu a Android export; manuálne scenáre v ACCEPTANCE evidovať samostatne. |
 
 ## Pravidlá vykonávania
 
@@ -184,7 +184,7 @@ npm run build:worker-portal
 
 **Acceptance criteria**
 
-- slovenský slovník je úplný a ukrajinčina s ruštinou majú rovnaké kľúče;
+- slovenský slovník je úplný; parita UK/RU a prepínanie mobilného jazyka patria do plánovanej časti FR-13;
 - vyradené workflow nemajú obrazovky ani navigačné odkazy;
 - hlavné scenáre sú dostupné bez nadbytočných dashboardov;
 - viditeľné texty neobsahujú dočasný vývojársky copy.

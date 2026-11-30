@@ -77,4 +77,11 @@ describe("sync center", () => {
     );
     expect(today).toContain('navigation.navigate("SyncCenter")');
   });
+
+  it("wires the manual retry button to the shared sync action", () => {
+    const center = readFileSync("src/screens/SyncCenterScreen.tsx", "utf8");
+    expect(center).toContain("const { state, syncNow } = useApp()");
+    expect(center).toMatch(/const retry = async \(\) => \{[\s\S]*?await syncNow\(\)/);
+    expect(center).toContain("onPress={() => void retry()}");
+  });
 });

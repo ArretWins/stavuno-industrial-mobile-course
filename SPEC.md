@@ -92,8 +92,29 @@ Normatívne scenáre Given/When/Then a dôkazy pre všetky FR sú v [ACCEPTANCE.
 | FR-09 | Jednorazové a dočasné QR pozvánky | Must |
 | FR-10 | Potvrdenie nového pracovníka stavbyvedúcim | Must |
 | FR-11 | Požiadavky pracovníkov na materiál | Must |
-| FR-12 | Lokálne uloženie a manuálna synchronizácia | Must |
-| FR-13 | Slovenčina, ukrajinčina a ruština | Should |
+| FR-12 | Trvalé lokálne uloženie; automatická aj manuálna synchronizácia | Must |
+| FR-13 | Slovenčina, ukrajinčina a ruština | Should; prepínanie v mobilnej aplikácii plánované |
+
+### 4.1 Overiteľné pravidlá MVP
+
+| FR | Vstup a pravidlá | Výsledok a chybové správanie |
+| --- | --- | --- |
+| FR-01 | Stavbyvedúci zadá e-mail a heslo. Ak služba vyžaduje potvrdenie, registrácia bez relácie nie je prihlásenie. Obnova začína zadaním e-mailu a pokračuje na nakonfigurovanej stránke. | Po úspechu zobraziť projekty. Neplatné údaje, limit pokusov, nedostupná sieť a chýbajúca konfigurácia nesmú vytvoriť náhradnú reláciu. Stránka obnovy dovolí zmenu iba s platnou recovery reláciou. |
+| FR-02 | Povinné: názov a lokalita, po orezaní 1–160 znakov; adresa nepovinná. Stav je aktívny alebo archivovaný. | Vlastník môže vytvoriť, upraviť a archivovať projekt. Archivácia zachová údaje. Odstránenie je oddelená operácia s potvrdením. Cudzí stavbyvedúci nesmie dostať údaje cudzieho projektu. |
+| FR-03 | Projekt, dátum a neprázdny opis práce (najviac 500 znakov); počet pracovníkov 0–999; poznámka najviac 300 znakov. Ručné počasie môže obsahovať opis, teplotu v °C, vietor v km/h a zrážky v mm. GPS nie je podmienkou ručného vstupu. | Neplatný formulár sa neuloží. Platný zápis sa uloží lokálne a zobrazí sa aj bez siete; stav doručenia riadi FR-12. |
+| FR-04, FR-05 | Fotka z kamery alebo galérie musí patriť k vybranému projektu a záznamu; galéria číta iba fotografie vybraného projektu. | Odmietnuté oprávnenie alebo zrušený výber nevymaže rozpracovaný zápis. Nepodporovaný alebo príliš veľký súbor má zrozumiteľnú chybu. |
+| FR-06, FR-07 | Účtenka potrebuje aspoň jednu prílohu. Pre hotovú účtenku evidovať aj projekt, dátum, predajcu, kategóriu a nezápornú sumu v EUR. Rozpracovaná účtenka môže mať neúplné účtovné polia. OCR navrhuje dátum, predajcu a sumu, používateľ ich potvrdí alebo opraví. | Sumu ukladať ako celé centy. Neúspešné alebo nedostupné OCR nesmie blokovať ručný vstup. Pracovník nemá prístup k účtenkám vlastníka. |
+| FR-08 | Vlastník vyberie projekt a uzavretý rozsah dátumov od–do (vrátane oboch hraníc); do exportu patria len pripravené účtenky z tohto výberu. | Jedno PDF obsahuje tabuľku, súčet a prílohy zahrnutých účteniek. Pri neplatnom rozsahu alebo bez vhodných účteniek nevytvoriť zavádzajúci report; iná rola nedostane export. |
+| FR-09, FR-10 | Vlastník vytvorí QR odkaz pre aktívny projekt. Odkaz platí 15 minút a jedno úspešné pripojenie. Prehliadač použije anonymnú reláciu Supabase; pracovník zadá meno, priezvisko a pozíciu. | Po úspechu vznikne členstvo v stave `pending`; ďalšie použitie tokenu alebo expirovaný token neprejde. Až schválené členstvo povoľuje materiálové požiadavky. |
+| FR-11 | Schválený pracovník zadá 1–50 položiek s názvom, kladným množstvom a jednotkou. Dátum dodania a komentár sú nepovinné. | Vznikne požiadavka `new`. Pracovník vidí vlastné požiadavky; vlastník požiadavky svojho projektu a mení ich stav podľa DESIGN. Neplatný vstup nesmie vytvoriť čiastočnú požiadavku. |
+| FR-13 | Povinný základ je slovenčina. Rozšírenie mobilnej aplikácie (Should) umožní vybrať ukrajinčinu alebo ruštinu. | V rozšírení všetky tri slovníky používajú rovnaké kľúče a UI zobrazuje správy vo vybranom jazyku. Aktuálny mobilný klient používa iba `sk-SK`; jazyková voľba webovej stránky nedokazuje lokalizáciu mobilnej aplikácie. |
+
+### 4.2 FR-12: pravidlá synchronizácie
+
+- **Trvalé uloženie (AC-18):** zápis aj čakajúca operácia prežijú ukončenie a opätovný štart aplikácie. Identita záznamu sa pri opakovaní nemení.
+- **Automatický pokus (AC-20, AC-22):** s nakonfigurovaným backendom a prihláseným účtom sa čakajúca práca skúsi odoslať po načítaní lokálneho stavu pri štarte alebo po udalosti dostupného spojenia. Potvrdené odpojenie sieťový pokus potlačí. Ide o synchronizáciu v bežiacej aplikácii, nie o prísľub práce po jej ukončení.
+- **Ručný pokus (AC-21):** tlačidlo opakovania v centre synchronizácie zavolá ten istý mechanizmus a skúsi spracovať čakajúce alebo zlyhané operácie. Ak už pokus beží, nespúšťa sa druhé súbežné odoslanie.
+- **Výsledok:** úspech odstráni položku zo zoznamu aktívnej práce; pri chybe zostanú dáta uchované a centrum ukáže problém. Opakované odoslanie tej istej verzie nesmie vytvoriť druhý záznam.
 
 ## 5. Nefunkčné požiadavky
 
@@ -122,4 +143,4 @@ Kompletné účtovníctvo, mzdy, BIM, verejné ponuky práce, automatické objed
 
 ## 8. Definícia dokončenia
 
-Odovzdanie kódu vyžaduje úspešné lokálne kontroly a doložené výsledky. Pred nasadením treba vykonať aj M01–M06 na samostatnom prostredí. Android export overuje bundling, nie inštaláciu APK ani správanie na telefóne.
+Odovzdanie kódu vyžaduje úspešné lokálne kontroly a doložené výsledky. Pred nasadením treba vykonať aj M01–M08 na samostatnom prostredí. Android export overuje bundling, nie inštaláciu APK ani správanie na telefóne.

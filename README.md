@@ -12,6 +12,7 @@ Projekt rieši praktický problém stavebných tímov: denné záznamy, fotograf
 - [BACKLOG.md](./BACKLOG.md) — initiative, epics, user stories a tasks;
 - [ACCEPTANCE.md](./ACCEPTANCE.md) — Given/When/Then, testy a manuálny demo protokol;
 - [REBUILD_PLAN.md](./REBUILD_PLAN.md) — 21 malých behov od prázdneho repozitára, s poradím závislostí a kontrolami;
+- [VERIFICATION.md](./VERIFICATION.md) — výsledky overenia z čistého klonu a samostatného bootstrapu B01;
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — historické míľniky prototypu a postup pri úpravách existujúceho kódu.
 
 ## Hlavné funkcie

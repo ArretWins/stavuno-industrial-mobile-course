@@ -1,5 +1,9 @@
 # Stavuno — špecifikácia MVP
 
+## Aktuálne mobilné vydanie: bez účtu
+
+Aplikácia po štarte otvorí zoznam projektov, prípadne naposledy zvolený projekt. Nepýta e-mail ani heslo. Lokálna identita je interný kľúč zariadenia, nie účet; údaje sa zachovajú medzi spusteniami v oddelenom úložisku. Serverové funkcie, registrácia a sieťová synchronizácia z FR-01, FR-07 a FR-09–FR-12 nižšie patria do referenčného cloudového variantu; aktuálny klient používa z FR-12 iba trvalé lokálne uloženie. Lokálne sú dostupné projekty, denník, fotografie, ručné účtenky a lokálne PDF.
+
 ## 1. Cieľ produktu
 
 Stavuno je mobilný stavebný denník pre malé a stredné stavebné tímy. Spája denné záznamy, fotografie, účtenky a požiadavky pracovníkov do jedného projektu, aby mal stavbyvedúci aktuálny a dohľadateľný prehľad o objekte.

@@ -1,5 +1,16 @@
 # Stavuno — implementačný plán od prázdneho repozitára
 
+Kroky B01–B21 opisujú referenčný cloudový variant odovzdania. Pre aktuálne mobilné vydanie vykonať B01 a potom L01–L06 namiesto cloudových krokov.
+
+| Lokálny krok | Vstup | Výstup | Brána |
+| --- | --- | --- | --- |
+| L01 | B01 | Lokálny identifikátor priestoru, oddelený SQLite súbor, navigácia Projects/Today; žiadny aktívny Auth ani cloudový klient. | Čistý štart skončí na Projects; nastavené cloudové premenné nepripoja klienta. |
+| L02 | L01 | Uložiť projekt, jeho stav a vybrané ID do SQLite. Upravovať a archivovať bez siete. | Rovnaký projekt sa obnoví po reštarte; staré účtové úložisko sa nečíta. |
+| L03 | L02 | Pridať lokálny denník, pravidlá FR-03 a ručné počasie. | Neplatný zápis sa odmietne; platný zápis prežije reštart bez siete. |
+| L04 | L03 | Pridať kameru a galériu podľa FR-04/05, ukladať súbory na zariadení. | Odmietnutá kamera nezmaže formulár; galéria neukáže iný projekt. |
+| L05 | L04 | Pridať účtenky s ručným vstupom a lokálny export pripravených účteniek vrátane príloh. | 12,34 + 7,66 EUR v zvolenom období = 20,00 EUR a obe prílohy; netreba OCR ani backend. |
+| L06 | L01–L05 | Overiť čistý checkout, Android export a postup lokálneho demo. | `npm run validate`, Android export a [manuálne lokálne kritérium](ACCEPTANCE.md). |
+
 Tento plán je návod na nezávislú implementáciu kurzového MVP, nie záznam pôvodných commitov. Nepredpokladá existujúci kód Stavuno, migrácie ani testy. [SPEC](SPEC.md) určuje správanie, [DESIGN](DESIGN.md) dátové a technické kontrakty, [ACCEPTANCE](ACCEPTANCE.md) testovacie príklady. Ak nový krok mení zmluvu pre používateľa, najprv schváliť zmenu dokumentu. Doplnky mimo FR-01 až FR-13 neprenášať.
 
 ## Spôsob práce

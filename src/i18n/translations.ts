@@ -272,6 +272,7 @@ export const sk = {
     save: "Uložiť doklad",
     saved: "Doklad bol uložený",
     savedHint: "Po pripojení sa odošle na spracovanie OCR.",
+    savedOnDevice: "Účtenka je uložená v tomto zariadení.",
     possibleDuplicate: "Možný duplicitný doklad",
     duplicateWarning:
       "Našli sme {count} podobných dokladov. Pred exportom ich porovnajte.",
@@ -919,6 +920,8 @@ export const sk = {
     },
   },
   settings: {
+    deviceWorkspace: "Údaje v tomto zariadení",
+    deviceWorkspaceHint: "Aplikácia nevyžaduje účet. Projekty sa ukladajú do tohto zariadenia a neprenášajú sa na iné zariadenia.",
     title: "Nastavenia",
     account: "Účet",
     signOut: "Odhlásiť sa",
@@ -954,6 +957,7 @@ export const sk = {
     failed: "Hlásenie sa nepodarilo odoslať. Skúste to neskôr.",
   },
   privacy: {
+    localExportHint: "Exportuje údaje z tohto zariadenia do súboru JSON. Fotografie a PDF nie sú súčasťou súboru.",
     title: "Súkromie a údaje",
     open: "Spravovať osobné údaje",
     settingsHint:

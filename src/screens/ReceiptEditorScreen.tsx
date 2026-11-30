@@ -8,6 +8,7 @@ import type { Receipt, ReceiptFile } from '@/domain/types';
 import { t } from '@/i18n';
 import { pickReceiptPdf, pickReceiptPhotos, reorderReceiptFiles } from '@/services/receiptFiles';
 import { useApp } from '@/state/app';
+import { isSupabaseConfigured } from '@/services/supabase';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 export function ReceiptEditorScreen({ navigation, route }: { navigation: any; route: { params?: { receiptId?: string } } }) {
@@ -43,11 +44,11 @@ export function ReceiptEditorScreen({ navigation, route }: { navigation: any; ro
   const save = async () => {
     const totalAmountCents = amount.trim() ? parseEuroAmount(amount) : undefined;
     if (amount.trim() && totalAmountCents === undefined) { Alert.alert(t('receipts.errors.invalidAmount')); return; }
-    const draft: Receipt = { id: receiptId, ownerId, projectId: selectedProject.id, categoryId, purchaseDate: purchaseDate || undefined, seller: seller || undefined, totalAmountCents, currency: 'EUR', note: note || undefined, status: existing?.status ?? 'draft', ocrStatus: existing?.ocrStatus ?? 'pending', ocrConfidence: existing?.ocrConfidence, ocrError: existing?.ocrError, syncStatus: 'pending', createdAt: existing?.createdAt ?? nowIso(), updatedAt: nowIso() };
+    const draft: Receipt = { id: receiptId, ownerId, projectId: selectedProject.id, categoryId, purchaseDate: purchaseDate || undefined, seller: seller || undefined, totalAmountCents, currency: 'EUR', note: note || undefined, status: existing?.status ?? 'draft', ocrStatus: isSupabaseConfigured ? existing?.ocrStatus ?? 'pending' : 'not_requested', ocrConfidence: existing?.ocrConfidence, ocrError: existing?.ocrError, syncStatus: 'pending', createdAt: existing?.createdAt ?? nowIso(), updatedAt: nowIso() };
     const error = validateReceipt(draft, files);
     if (error === 'files_required') { Alert.alert(t('receipts.errors.documentRequired')); return; }
     setSaving(true);
-    try { await saveReceipt(draft, files); Alert.alert(t('receipts.saved'), duplicateCount ? t('receipts.duplicateWarning', { count: duplicateCount }) : t('receipts.savedHint'), [{ text: t('app.close'), onPress: () => navigation.goBack() }]); }
+    try { await saveReceipt(draft, files); Alert.alert(t('receipts.saved'), duplicateCount ? t('receipts.duplicateWarning', { count: duplicateCount }) : t(isSupabaseConfigured ? 'receipts.savedHint' : 'receipts.savedOnDevice'), [{ text: t('app.close'), onPress: () => navigation.goBack() }]); }
     catch { Alert.alert(t('errors.generic')); setSaving(false); }
   };
   const createCategory = async () => { if (!customCategory.trim()) return; const category = await addReceiptCategory(customCategory); setCategoryId(category.id); setCustomCategory(''); };

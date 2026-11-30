@@ -6,6 +6,7 @@ import React, {
   useState,
 } from "react";
 import { supabase } from "@/services/supabase";
+import { DEVICE_WORKSPACE_ID } from "../domain/deviceWorkspace";
 
 const PASSWORD_RECOVERY_URL =
   process.env.EXPO_PUBLIC_PASSWORD_RECOVERY_URL ??
@@ -27,6 +28,22 @@ type AuthContextValue = {
 type AuthUser = { id: string; email: string };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+const rejectAccountAction = async (): Promise<never> => {
+  throw new Error("ACCOUNT_ACTION_DISABLED");
+};
+const deviceWorkspace: AuthContextValue = {
+  userId: DEVICE_WORKSPACE_ID,
+  loading: false,
+  signIn: rejectAccountAction,
+  signUp: rejectAccountAction,
+  resetPassword: rejectAccountAction,
+  signOut: rejectAccountAction,
+};
+
+export function DeviceWorkspaceProvider({ children }: { children: React.ReactNode }) {
+  return <AuthContext.Provider value={deviceWorkspace}>{children}</AuthContext.Provider>;
+}
 
 function toAuthUser(user: { id: string; email?: string } | null): AuthUser | undefined {
   return user ? { id: user.id, email: user.email ?? "" } : undefined;

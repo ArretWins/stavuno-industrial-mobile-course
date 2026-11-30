@@ -1,5 +1,9 @@
 # Akceptačné kritériá Stavuno
 
+**Aktuálna mobilná zostava:** Given čistá inštalácia bez siete, When používateľ otvorí aplikáciu, Then uvidí zoznam projektov bez požiadavky na účet. Po uložení projektu a opätovnom spustení zostane lokálny projekt dostupný. [Lokálne regresné testy](tests/device-workspace.test.ts) overujú štartovaciu vetvu, obnovu stavu cez testovacie úložisko aj vypnutý cloud. Tabuľka nižšie zachováva kritériá referenčného variantu; cloudové scenáre sa nespúšťajú z tejto mobilnej zostavy.
+
+**Manuálna kontrola mobilu:** zapnúť režim lietadlo, otvoriť čistú inštaláciu, vytvoriť projekt a uložiť zápis s ručným počasím. Ukončiť aplikáciu a znovu ju otvoriť. Overiť rovnaký projekt a zápis, bez obrazovky registrácie alebo prihlasovania. Potom pridať fotku účtenky, vyplniť údaje ručne a otvoriť lokálny PDF export.
+
 Každé kritérium má merateľný výsledok a odkaz na overenie. Automatický stĺpec znamená súvisiaci lokálny dôkaz, nie nutne celý používateľský scenár. Testy čítajúce kód overujú kontrakt, nie správanie na telefóne. M01–M08 sú samostatné manuálne scenáre.
 
 | ID | SPEC | Given — predpoklad | When — akcia | Then — očakávaný výsledok | Automatický dôkaz (`tests/`) | Manuálne |

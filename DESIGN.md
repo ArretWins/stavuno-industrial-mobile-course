@@ -6,6 +6,8 @@
 
 **Plán od nuly:** [REBUILD_PLAN.md](./REBUILD_PLAN.md) · **Práca na prototype:** [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)
 
+**Aktuálny mobilný vstup:** `DeviceWorkspaceProvider → AppProvider → Projects/Today`. Žiadna Auth obrazovka, žiadny Supabase klient ani prihlasovacie požiadavky. SQLite používa `stavuno-course-device.db` oddelene od starého účtového úložiska. Nasledujúce Auth/RPC a synchronizačné kontrakty dokumentujú referenčný cloudový variant, nie aktívne správanie mobilnej zostavy.
+
 ## 1. Dizajnové princípy
 
 1. **Rýchly záznam v teréne.** Najčastejšie operácie musia byť dostupné bez dlhého formulára.

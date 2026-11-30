@@ -1,21 +1,18 @@
 import React, { useState } from "react";
 import { Alert, Linking, StyleSheet, Text } from "react-native";
-import { Crown, Download, FileWarning, LogOut, ShieldCheck } from "lucide-react-native";
+import { Crown, Download, FileWarning, ShieldCheck } from "lucide-react-native";
 import {
   ScreenShell,
   TopBar,
   Card,
-  PrimaryButton,
   SecondaryButton,
 } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 import { t } from "@/i18n";
 import { isSupabaseConfigured } from "@/services/supabase";
-import { useAuth } from "@/state/auth";
 import { checkForAppUpdate } from "@/services/appUpdates";
 
 export function SettingsScreen({ navigation }: { navigation: any }) {
-  const { email, signOut } = useAuth();
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const checkUpdate = async () => {
     setCheckingUpdate(true);
@@ -43,23 +40,14 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
     <ScreenShell>
       <TopBar title={t("settings.title")} onBack={() => navigation.goBack()} />
       <Card>
-        <Text style={styles.heading}>{t("settings.account")}</Text>
-        <Text style={styles.value}>{email}</Text>
-        <PrimaryButton
-          title={t("settings.signOut")}
-          icon={LogOut}
-          onPress={() =>
-            Alert.alert(t("settings.signOut"), t("app.close"), [
-              { text: t("app.cancel"), style: "cancel" },
-              { text: t("settings.signOut"), onPress: () => void signOut() },
-            ])
-          }
-        />
+        <Text style={styles.heading}>{t("settings.deviceWorkspace")}</Text>
+        <Text style={styles.note}>{t("settings.deviceWorkspaceHint")}</Text>
       </Card>
       <Card>
         <Text style={styles.heading}>{t("settings.language")}</Text>
         <Text style={styles.value}>{t("settings.slovakOnly")}</Text>
       </Card>
+      {isSupabaseConfigured ? <>
       <Card>
         <Text style={styles.heading}>{t("settings.updateTitle")}</Text>
         <Text style={styles.note}>{t("settings.updateHint")}</Text>
@@ -83,6 +71,7 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
         <Text style={styles.heading}>{t("settings.limitsTitle")}</Text>
         <Text style={styles.note}>{t("settings.limits")}</Text>
       </Card>
+      </> : null}
       <Card>
         <Text style={styles.heading}>{t("support.title")}</Text>
         <Text style={styles.note}>{t("support.settingsHint")}</Text>
@@ -93,9 +82,6 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
         <Text style={styles.note}>{t("privacy.settingsHint")}</Text>
         <SecondaryButton title={t("privacy.open")} icon={ShieldCheck} onPress={() => navigation.navigate("Privacy")} />
       </Card>
-      {!isSupabaseConfigured ? (
-        <Text style={styles.warning}>{t("errors.config")}</Text>
-      ) : null}
     </ScreenShell>
   );
 }

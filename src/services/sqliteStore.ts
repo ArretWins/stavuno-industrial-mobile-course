@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { DEVICE_DATABASE_NAME } from '../domain/deviceWorkspace';
 import type {
   AppNotification,
   AppState,
@@ -13,7 +14,7 @@ import type {
   ReceiptRequestLink,
 } from '@/domain/types';
 
-const DATABASE_NAME = 'stavebny-dennik.db';
+const DATABASE_NAME = DEVICE_DATABASE_NAME;
 let writeQueue: Promise<void> = Promise.resolve();
 let database: SQLite.SQLiteDatabase | undefined;
 

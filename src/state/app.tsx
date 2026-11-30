@@ -456,6 +456,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setState(local);
         setLoading(false);
       }
+      if (!supabase) return;
       try {
         const [remoteProjects, remoteCategories] = await Promise.all([
           listProjects(userId),
@@ -1646,7 +1647,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         );
         for (const file of files)
           outbox = enqueue(outbox, "receipt_file", file.id, file);
-        if (nextReceipt.status !== "ready")
+        if (supabase && nextReceipt.status !== "ready")
           outbox = enqueue(outbox, "receipt_ocr", nextReceipt.id, {
             receiptId: nextReceipt.id,
           });

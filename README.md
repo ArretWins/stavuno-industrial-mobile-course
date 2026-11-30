@@ -2,7 +2,7 @@
 
 Stavuno je mobilný stavebný denník vytvorený ako semestrálny projekt pre predmet zameraný na vývoj mobilných aplikácií v priemyselnom sektore.
 
-Projekt rieši praktický problém stavebných tímov: denné záznamy, fotografie, účtenky a požiadavky na materiál bývajú rozdelené medzi papier, chaty a tabuľky. Stavuno ich viaže na konkrétny stavebný objekt a rozlišuje oprávnenia stavbyvedúceho a pracovníka.
+Projekt rieši praktický problém stavebných tímov: denné záznamy, fotografie a účtenky bývajú rozdelené medzi papier, chaty a tabuľky. Stavuno ich viaže na konkrétny stavebný objekt. Aktuálny mobilný klient funguje lokálne bez účtu.
 
 ## Dokumentácia zadania
 
@@ -17,15 +17,13 @@ Projekt rieši praktický problém stavebných tímov: denné záznamy, fotograf
 
 ## Hlavné funkcie
 
-- autentifikácia a obnova hesla;
-- stavebné projekty a roly;
+- vytváranie, úprava a archivácia lokálnych stavebných projektov;
 - denné záznamy s fotografiami a ručne zadaným počasím;
 - evidencia účteniek, kategórií a výdavkov;
-- QR pripojenie pracovníka ku konkrétnemu objektu;
-- požiadavky na materiál;
-- offline rad operácií a synchronizácia;
-- PDF reporty;
+- lokálne PDF reporty;
 - slovenské mobilné rozhranie; ukrajinská a ruská lokalizácia mobilu je plánované rozšírenie (FR-13).
+
+Referenčný cloudový variant v repozitári dokumentuje Auth, sieťovú synchronizáciu, QR pripojenie a spracovanie materiálových požiadaviek. Nie sú súčasťou aktívnej lokálnej mobilnej zostavy.
 
 ## Technológie
 
@@ -36,16 +34,16 @@ Projekt rieši praktický problém stavebných tímov: denné záznamy, fotograf
 
 ## Lokálne spustenie
 
+**Aktuálny režim mobilnej aplikácie:** Stavuno Course sa otvorí priamo bez registrácie, prihlásenia a pripojenia k Supabase. Projekty, zápisy, prílohy a ručne zadané účtenky patria tomuto zariadeniu. Po prechode zo staršej cloudovej verzie sa miestny priestor začína prázdny; pôvodné úložisko aplikácia nemaže ani nepripája. OCR na serveri, vzdialená synchronizácia a pozvánky pracovníkov nie sú v tomto mobilnom režime dostupné.
+
 Overená zostava: Node.js 24.13.1, npm 11.8.0, Expo SDK 53 (expo 53.0.27), React Native 0.79.6, React 19.0.0, Supabase JS 2.118.0, TypeScript 5.8.3, Vitest 3.2.7 a PGlite 0.5.11. Presné balíky určuje `package-lock.json`; používať `npm ci`.
 
 ```powershell
 npm ci
-Copy-Item .env.example .env
+npm run android
 ```
 
-V `.env` je potrebné nastaviť verejnú URL a anon kľúč vlastného Supabase projektu. Súbor `.env` sa nesmie commitovať.
-
-Na fyzickom Androide použiť vlastný natívny build (`npm run android`, s Android SDK, JDK a zariadením/emulátorom), nie Expo Go. Na živé demo treba vlastné neprodukčné Supabase s migráciami, nakonfigurovaný worker portal a príslušné URL dostupné z telefónu; `localhost` na telefóne nie je vývojový počítač. Bez týchto služieb sa dajú spustiť kontroly nižšie, nie plný demo scenár.
+Na fyzickom Androide použiť vlastný natívny build s Android SDK, JDK a zariadením/emulátorom, nie Expo Go. Pre tento režim netreba `.env`. Supabase migrácie a worker portal zostávajú v repozitári ako samostatný referenčný cloudový variant. Ak sa overuje samostatne, používa sa iba vlastné neprodukčné prostredie.
 
 ## Kontrola kvality
 

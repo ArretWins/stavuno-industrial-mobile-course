@@ -157,11 +157,11 @@ export function ReportsScreen({ navigation }: { navigation: any }) {
   return (
     <ScreenShell>
       <TopBar title={t('reports.title')} onBack={() => navigation.goBack()} />
-      <SecondaryButton
+      {supabase ? <SecondaryButton
         title={t('diaryApproval.open')}
         icon={FileCheck2}
         onPress={() => navigation.navigate('DiaryApprovals')}
-      />
+      /> : null}
       {delays.map(event => (
         <Card key={event.id}>
           <Text style={styles.note}>

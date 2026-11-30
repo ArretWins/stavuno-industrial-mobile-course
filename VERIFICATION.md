@@ -1,5 +1,11 @@
 # Overenie po pripomienkach k odovzdaniu
 
+## Následná zmena: mobilné vydanie bez účtu
+
+`npm run validate`: **211/211 testov** v 65 súboroch. [Regresné testy](tests/device-workspace.test.ts) overili, že nevznikne cloudový klient, Auth nie je v štartovacej navigácii a projekt sa obnoví cez testovacie úložisko. Worker portal build aj Android Expo export prešli. Fyzické Android zariadenie nebolo pripojené; nešlo o test APK ani natívneho SQLite na telefóne.
+
+## Pôvodný validačný záznam
+
 30. november 2026. Overená funkčná revízia: `eada16e`. Tento záznam nepridáva aplikačné zmeny.
 
 | Pripomienka | Úprava | Dôkaz |

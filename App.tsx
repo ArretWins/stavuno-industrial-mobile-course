@@ -9,11 +9,11 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
 import * as Linking from "expo-linking";
 import * as Notifications from "expo-notifications";
-import { AuthProvider, useAuth } from "@/state/auth";
+import { DeviceWorkspaceProvider } from "@/state/auth";
+import { deviceStartRoute } from "@/domain/deviceWorkspace";
 import { AppProvider } from "@/state/app";
 import { useApp } from "@/state/app";
 import { colors } from "@/theme/tokens";
-import { AuthScreen } from "@/screens/AuthScreen";
 import { ProjectsScreen } from "@/screens/ProjectsScreen";
 import { TodayScreen } from "@/screens/TodayScreen";
 import { DiaryScreen } from "@/screens/DiaryScreen";
@@ -51,7 +51,6 @@ import { MaterialStockMovementScreen } from "@/screens/MaterialStockMovementScre
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 
 export type RootStackParamList = {
-  Auth: undefined;
   Projects: undefined;
   Today: undefined;
   DiaryDraftReview: undefined;
@@ -112,11 +111,10 @@ const linking: LinkingOptions<RootStackParamList> = {
 };
 
 function Navigation() {
-  const { userId, loading } = useAuth();
   const { state, loading: appLoading } = useApp();
   const handledNotificationId = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!userId || loading || appLoading) return;
+    if (appLoading) return;
     const openNotification = (response: Notifications.NotificationResponse) => {
       const identifier = response.notification.request.identifier;
       if (
@@ -139,21 +137,8 @@ function Navigation() {
       if (response) openNotification(response);
     });
     return () => subscription.remove();
-  }, [appLoading, loading, userId]);
-  if (loading)
-    return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: colors.surfaceAlt,
-        }}
-      >
-        <ActivityIndicator color={colors.primary} size="large" />
-      </View>
-    );
-  if (userId && appLoading)
+  }, [appLoading]);
+  if (appLoading)
     return (
       <View
         style={{
@@ -169,20 +154,12 @@ function Navigation() {
   return (
     <NavigationContainer linking={linking} ref={navigationRef}>
       <Stack.Navigator
-        initialRouteName={
-          userId && state.selectedProjectId
-            ? "Today"
-            : userId
-              ? "Projects"
-              : "Auth"
-        }
+        initialRouteName={deviceStartRoute(state.selectedProjectId)}
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.surfaceAlt },
         }}
       >
-        {userId ? (
-          <>
             <Stack.Screen name="Projects" component={ProjectsScreen} />
             <Stack.Screen name="Today" component={TodayScreen} />
             <Stack.Screen
@@ -272,16 +249,6 @@ function Navigation() {
               name="PublicCheckin"
               component={PublicCheckinScreen}
             />
-          </>
-        ) : (
-          <>
-            <Stack.Screen name="Auth" component={AuthScreen} />
-            <Stack.Screen
-              name="PublicCheckin"
-              component={PublicCheckinScreen}
-            />
-          </>
-        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -290,12 +257,12 @@ function Navigation() {
 export default function App() {
   return (
     <AppErrorBoundary>
-      <AuthProvider>
+      <DeviceWorkspaceProvider>
         <AppProvider>
           <StatusBar style="dark" />
           <Navigation />
         </AppProvider>
-      </AuthProvider>
+      </DeviceWorkspaceProvider>
     </AppErrorBoundary>
   );
 }

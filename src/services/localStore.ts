@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { AppState } from "@/domain/types";
+import { DEVICE_LEGACY_STATE_KEY } from "../domain/deviceWorkspace";
 import {
   clearStateFromSqlite,
   loadStateFromSqlite,
@@ -7,7 +8,7 @@ import {
 } from "./sqliteStore";
 import { SerializedStateStore } from "./serializedStateStore";
 
-const STATE_KEY = "@stavebny-dennik/state/v1";
+const STATE_KEY = DEVICE_LEGACY_STATE_KEY;
 
 export function emptyAppState(): AppState {
   return {

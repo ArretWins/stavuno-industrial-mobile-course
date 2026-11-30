@@ -1,5 +1,7 @@
 # Stavuno — produktový backlog
 
+Backlog zachováva referenčné cloudové stories a ich historický stav. Pre aktuálne mobilné vydanie bez účtu platia lokálne kroky L01–L06 v [REBUILD_PLAN.md](REBUILD_PLAN.md) a lokálny scenár v [ACCEPTANCE.md](ACCEPTANCE.md).
+
 Tento dokument prepája obchodný cieľ produktu s implementačnými úlohami. Stav položiek opisuje aktuálny študijný baseline v repozitári.
 
 ## Initiative I-01: Digitalizovať riadenie malého stavebného objektu

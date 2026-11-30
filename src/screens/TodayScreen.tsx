@@ -34,6 +34,7 @@ import { t } from "@/i18n";
 import { weatherSnapshotLabel } from "@/domain/weather";
 import { localDateIso } from "@/domain/ids";
 import { useApp } from "@/state/app";
+import { isSupabaseConfigured } from "@/services/supabase";
 
 export function TodayScreen({ navigation }: { navigation: any }) {
   const {
@@ -92,7 +93,7 @@ export function TodayScreen({ navigation }: { navigation: any }) {
     <ScreenShell>
       <TopBar
         title={t("dashboard.title")}
-        right={
+        right={isSupabaseConfigured ? (
           <View>
             <IconButton
               icon={Bell}
@@ -107,7 +108,7 @@ export function TodayScreen({ navigation }: { navigation: any }) {
               </View>
             ) : null}
           </View>
-        }
+        ) : undefined}
       />
       <Pressable
         style={styles.selector}
@@ -171,7 +172,7 @@ export function TodayScreen({ navigation }: { navigation: any }) {
           onPress={() => navigation.navigate("Gallery")}
         />
       </Card>
-      <Card>
+      {isSupabaseConfigured ? <Card>
         <Text style={styles.sectionTitle}>{t("dashboard.workersTitle")}</Text>
         <View style={styles.workerRow}>
           <Users color={colors.primary} size={34} />
@@ -196,7 +197,7 @@ export function TodayScreen({ navigation }: { navigation: any }) {
           icon={QrCode}
           onPress={() => navigation.navigate("Checkin")}
         />
-      </Card>
+      </Card> : null}
       <Card>
         <Text style={styles.sectionTitle}>{t("receipts.title")}</Text>
         <SecondaryButton
@@ -209,11 +210,11 @@ export function TodayScreen({ navigation }: { navigation: any }) {
           onPress={() => navigation.navigate("Receipts")}
         />
       </Card>
-      <SyncBanner
+      {isSupabaseConfigured ? <SyncBanner
         count={pendingCount}
         failedCount={failedCount}
         onPress={() => navigation.navigate("SyncCenter")}
-      />
+      /> : null}
       {entries.length ? (
         <>
           <Text style={styles.sectionTitle}>{t("dashboard.recordsTitle")}</Text>

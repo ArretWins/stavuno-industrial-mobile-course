@@ -7,6 +7,7 @@ import { deleteAccountPermanently, exportAccountData } from "@/services/accountD
 import { useApp } from "@/state/app";
 import { useAuth } from "@/state/auth";
 import { colors } from "@/theme/tokens";
+import { isSupabaseConfigured } from "@/services/supabase";
 
 export function PrivacyScreen({ navigation }: { navigation: any }) {
   const { state } = useApp();
@@ -33,19 +34,19 @@ export function PrivacyScreen({ navigation }: { navigation: any }) {
       <TopBar title={t("privacy.title")} onBack={() => navigation.goBack()} />
       <Card>
         <Text style={styles.heading}>{t("privacy.policyTitle")}</Text>
-        <Text style={styles.text}>{t("privacy.policyBody")}</Text>
+        <Text style={styles.text}>{t(isSupabaseConfigured ? "privacy.policyBody" : "settings.deviceWorkspaceHint")}</Text>
       </Card>
       <Card>
         <Text style={styles.heading}>{t("privacy.exportTitle")}</Text>
-        <Text style={styles.text}>{t("privacy.exportHint")}</Text>
+        <Text style={styles.text}>{t(isSupabaseConfigured ? "privacy.exportHint" : "privacy.localExportHint")}</Text>
         <PrimaryButton title={t("privacy.exportAction")} icon={Download} disabled={busy} onPress={() => void exportData()} />
       </Card>
-      <Card style={styles.dangerCard}>
+      {isSupabaseConfigured ? <Card style={styles.dangerCard}>
         <Text style={styles.heading}>{t("privacy.deleteTitle")}</Text>
         <Text style={styles.text}>{t("privacy.deleteHint")}</Text>
         <TextField label={t("privacy.confirmLabel")} value={confirmation} autoCapitalize="characters" onChangeText={setConfirmation} placeholder={t("privacy.confirmWord")} />
         <DangerActionButton title={t("privacy.deleteAction")} icon={Trash2} disabled={busy || confirmation !== "ODSTRÁNIŤ"} onPress={requestDelete} />
-      </Card>
+      </Card> : null}
       {notice ? <Text style={styles.notice}>{notice}</Text> : null}
     </ScreenShell>
   );

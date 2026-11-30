@@ -11,6 +11,16 @@ Tento plán je návod na nezávislú implementáciu kurzového MVP, nie záznam 
 
 ## Poradie a hranice jednotlivých behov
 
+### Overený bootstrap pre B01
+
+V cieľovej pracovnej zložke nového repozitára najprv vygenerovať kostru. Tento príkaz nepreberá kód Stavuno:
+
+```powershell
+npx --yes create-expo-app@3.4.2 . --template blank-typescript@53.0.42 --no-install
+```
+
+V `app.json` nastaviť `expo.android.package` na `sk.stavuno.course` a pre zhodu s referenčným klientom `expo.newArchEnabled` na `false`. V `package.json` pripnúť `expo@53.0.27`, `typescript@5.8.3` a `vitest@3.2.7`; pridať skripty `typecheck: tsc --noEmit` a `test: vitest run`. Pripraviť `.env.example` s prázdnymi `EXPO_PUBLIC_SUPABASE_URL` a `EXPO_PUBLIC_SUPABASE_ANON_KEY`, ignorovať skutočné `.env*` okrem príkladu. Prvýkrát vytvoriť lockfile cez `npm install --package-lock-only`, až potom použiť `npm ci`. Test z B01 načíta konfiguráciu a overí package ID aj prázdne hodnoty, nie hodnoty skutočného prostredia.
+
 | Beh | Závisí od | Jeden výstup a miesta zmeny | Brána pred ďalším krokom |
 | --- | --- | --- | --- |
 | B01 | — | Založiť Expo/TS, Android ID `sk.stavuno.course`, jednu obrazovku, lockfile, Vitest a npm skripty v `package.json`. | `npm ci`, `npm run typecheck`, `npm test -- tests/rebuild/config.test.ts`; test overí app ID a prázdne konfiguračné hodnoty. |
@@ -37,4 +47,4 @@ Tento plán je návod na nezávislú implementáciu kurzového MVP, nie záznam 
 
 Pre B21 vytvoriť skripty zodpovedajúce [tabuľke príkazov](README.md#kontrola-kvality): `validate` spúšťa statickú kontrolu typov, kontrolu textov a Vitest; `test:db` vyberie lokálne SQL/RLS/RPC testy; build portálu skopíruje statické súbory a vygeneruje verejný konfiguračný súbor z prostredia. Priebežne musia fungovať len príkazy relevantné pre funkcie, ktoré už existujú; v B21 spustiť `npm run validate`, `npm run test:db`, `npm run build:worker-portal` a `npx expo export --platform android --output-dir dist-android-course`.
 
-Plán sa zatiaľ nevykonal od B01 v novom repozitári. Existujúci Stavuno je referenčná implementácia; pôvodné míľniky a následné úpravy sú v [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Existujúci Stavuno je referenčná implementácia; pôvodné míľniky a následné úpravy sú v [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Overenie bootstrapu nenahrádza nezávislú implementáciu krokov B02–B21.
